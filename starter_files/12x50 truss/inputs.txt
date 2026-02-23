@@ -1,0 +1,23 @@
+Inputs,Values
+min_removal,5
+max_removal,5
+current_removal,5
+current_iteration,0
+triggered_removal,0
+mechanism_check_mode,False
+localSearch,False
+reset,False
+initialized,True
+sizing_continuity,True
+fixity_continuity,True
+dimension,2
+sizing_iterations,0
+sizing_feasible,True
+first_time_convergence,True
+max_drift_ratio_X, 120
+max_drift_ratio_Y, 120
+max_drift_ratio_Z, 120
+DC_limit, 0.0
+VW_limit, 0.01
+fixed_iterations, -1
+iterations_without_improvement, 3

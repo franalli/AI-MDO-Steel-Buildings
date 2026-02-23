@@ -1,0 +1,43 @@
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Checkpoints and active model
+checkpoints/
+SAPMODEL/
+
+# Binary analysis model files
+*.EDB.tlog
+*.LOG
+*.OUT
+*.msh
+*.sbk
+*.ico
+*.Y*
+*.K~*
+
+# Parametric study output
+parametric/**/*.pkl
+parametric/**/*.png
+parametric/**/*.csv
+parametric/**/*.xlsx
+
+# Ruff cache
+.ruff_cache/
+
+# IDE / OS
+.claude/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# CAD backup files
+*.bak
+*.dwg
+
+# Misc generated files
+fort.*
+*.stackdump
+*.xlsx

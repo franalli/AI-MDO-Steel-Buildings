@@ -1,0 +1,17 @@
+node_ID,X,Y,Z,ground,critical,U1,U2,U3,R1,R2,R3
+P1,0,0,0,False,True,False,True,False,False,False,False
+P2,2000,0,0,True,False,True,True,True,False,False,False
+P3,2000,0,2000,False,False,False,True,False,False,False,False
+P4,0,0,2000,False,True,False,True,False,False,False,False
+P5,4000,0,0,True,False,True,True,True,False,False,False
+P6,4000,0,2000,False,False,False,True,False,False,False,False
+P7,6000,0,0,False,True,False,True,False,False,False,False
+P8,6000,0,2000,False,True,False,True,False,False,False,False
+P9,0,0,4000,False,True,False,True,False,False,False,False
+P10,2000,0,4000,False,False,False,True,False,False,False,False
+P11,4000,0,4000,False,False,False,True,False,False,False,False
+P12,6000,0,4000,False,True,False,True,False,False,False,False
+P13,0,0,6000,False,True,False,True,False,False,False,False
+P14,2000,0,6000,False,False,False,True,False,False,False,False
+P15,4000,0,6000,False,False,False,True,False,False,False,False
+P16,6000,0,6000,False,True,False,True,False,False,False,False
