@@ -1,3 +1,11 @@
+# ------------------------------------------------------------------
+# COSTING PARAMETERS
+# Default values are approximate estimates assembled from publicly
+# available data, contractor guidance, and reverse-engineering of
+# lump-sum costs. These are NOT project-specific rates.
+# Override with your own material, fabrication, and erection rates
+# for accurate results on a given project.
+# ------------------------------------------------------------------
 
 class Config:
     """Central configuration for the MDO steel building optimization pipeline.
@@ -217,3 +225,4 @@ class Config:
 - The effective lenths Lx, Ly of continuous (bucketed) moment frame segments are assumed to be the same across the segments
 
 '''
+
