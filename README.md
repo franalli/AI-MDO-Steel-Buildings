@@ -10,8 +10,8 @@ This framework automates the structural design of typical steel buildings by dec
 
 - **Decomposed optimization** of gravity, lateral, and connection sub-systems with divide-and-conquer algorithms, scalable to full-size buildings
 - **Cost objective function** based on industry material, labor, and equipment rates from U.S. general contractors and steel fabricators
-- **Exhaustive composite floor design** via dynamic programming over sections, studs, camber, composite action, and shoring
-- **Energy-based lateral frame sizing** that envelopes critical seismic/wind load combinations for cost-optimal member selection
+- **Exhaustive composite floor design** via dynamic programming over the full `(section × composite action × studs × camber)` design space per member
+- **Energy-based lateral frame sizing** using virtual work sensitivity analysis with closed-form matrix equations to identify cost-optimal section upgrades for drift-critical members, enveloping seismic/wind load combinations
 - **Connection optimization** using nonlinear solvers to size each gravity and lateral connection individually, improving on traditional schedule-based approaches
 
 ## Architecture
@@ -50,6 +50,8 @@ The optimization workflow runs in three stages:
 3. **Connection design** — shear tab (simple) and RBS (moment) connections with cost evaluation
 
 An optional **topology optimization** loop can remove low-contribution members between sizing iterations.
+
+> **Performance note:** The dominant runtime cost is the ETABS/SAP2000 COM API interaction (creating virtual load cases, running analysis, retrieving member forces), not the optimization math. Porting to a faster FEA backend or batching API calls would yield the largest speedups.
 
 ## Prerequisites
 
@@ -339,6 +341,21 @@ Gravity load patterns applied to members must contain the following substrings (
 | `construction` | Construction load |
 | `live` | Live load |
 | `rlive` | Reducible live load |
+
+#### Seismic load pattern naming conventions
+
+The lateral design module identifies seismic load patterns and design combinations by substring matching on the names defined in the analysis model. The default names are set in `mdo/config/config.py` and must match the load patterns/combinations in your SAP2000 or ETABS model:
+
+| Substring | Load type | Config parameter |
+|---|---|---|
+| `ELFX` / `ELFY` | Equivalent Lateral Force procedure (X / Y) | `shear_factor_cases_X[0]` / `shear_factor_cases_Y[0]` |
+| `RSX` / `RSY` | Response Spectrum analysis (X / Y) | `shear_factor_cases_X[1]` / `shear_factor_cases_Y[1]` |
+| `EQX` / `EQY` | Seismic design combination labels for ELF (X / Y) | `seismic_combos_X[0]` / `seismic_combos_Y[0]` |
+| `RS_X` / `RS_Y` | Seismic design combination labels for RS (X / Y) | `seismic_combos_X[1]` / `seismic_combos_Y[1]` |
+
+Design combinations in `design_combos` use `+` and `-` suffixes to denote directional sign (e.g., `EQX+`, `EQX-`, `RS_X+`, `RS_X-`). These are auto-generated based on the seismic combo labels above.
+
+> **Note:** Wind loads are not named in the framework configuration. When wind is included in a study, ETABS/SAP2000 auto-generates wind load patterns using its built-in directional procedure (ASCE 7-10 Chapter 27). The corresponding LRFD combinations (e.g., `1.2D + 1.0L + 1.0W + 0.5Lr`, `0.9D + 1.0W`) should be defined in the analysis model; the current `design_combos` in `config.py` include only gravity and seismic combinations.
 
 #### Section catalog (optional customization)
 
